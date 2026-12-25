@@ -3,111 +3,540 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gift Cards Store</title>
+    <title>RevoCards — Digital Gift Cards Store</title>
     <style>
+        :root {
+            --bg: #f4f6fb;
+            --surface: #ffffff;
+            --ink: #0f172a;
+            --muted: #64748b;
+            --brand: #2563eb;
+            --brand-dark: #1d4ed8;
+            --accent: #ef4444;
+            --border: #e2e8f0;
+            --radius: 14px;
+        }
         * { box-sizing: border-box; }
         body {
             margin: 0;
-            font-family: system-ui, -apple-system, sans-serif;
-            background: #0f172a;
-            color: #f8fafc;
-            padding: 32px 16px;
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--ink);
         }
-        .store-container {
-            max-width: 960px;
+        /* Top utility + header */
+        .topbar {
+            background: #0b1220;
+            color: #cbd5e1;
+            font-size: 0.82rem;
+            padding: 8px 16px;
+        }
+        .topbar-inner, .header-inner, .container, .footer-inner {
+            max-width: 1180px;
             margin: 0 auto;
         }
-        h1 {
-            margin: 0 0 24px;
-            font-size: 2rem;
-        }
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-            gap: 20px;
-        }
-        .card {
-            background: #1e293b;
-            border-radius: 14px;
-            overflow: hidden;
-            padding: 16px;
-        }
-        .card-image {
-            height: 110px;
-            border-radius: 10px;
-            margin-bottom: 14px;
-        }
-        .amazon-bg { background: linear-gradient(135deg, #f59e0b, #111827); }
-        .apple-bg { background: linear-gradient(135deg, #94a3b8, #0f172a); }
-        .playstation-bg { background: linear-gradient(135deg, #2563eb, #1e1b4b); }
-        .razer-bg { background: linear-gradient(135deg, #22c55e, #052e16); }
-        h2 {
-            margin: 0 0 12px;
-            font-size: 1.1rem;
-        }
-        .pills {
+        .topbar-inner {
             display: flex;
+            justify-content: space-between;
+            gap: 12px;
             flex-wrap: wrap;
+        }
+        header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+        .header-inner {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 14px 16px;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-weight: 800;
+            font-size: 1.35rem;
+            letter-spacing: -0.02em;
+            color: var(--brand);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
             gap: 8px;
         }
-        .pill {
-            border: 1px solid #475569;
-            background: #0f172a;
-            color: #f8fafc;
+        .logo span {
+            background: var(--brand);
+            color: #fff;
+            font-size: 0.72rem;
+            padding: 3px 7px;
+            border-radius: 6px;
+            text-transform: uppercase;
+        }
+        .search {
+            flex: 1 1 260px;
+            display: flex;
+            border: 1px solid var(--border);
             border-radius: 999px;
-            padding: 6px 12px;
+            overflow: hidden;
+            background: var(--bg);
+        }
+        .search input {
+            flex: 1;
+            border: 0;
+            background: transparent;
+            padding: 10px 16px;
+            font-size: 0.95rem;
+            outline: none;
+        }
+        .cart-btn {
+            border: 0;
+            background: var(--brand);
+            color: #fff;
+            padding: 10px 16px;
+            border-radius: 999px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .cart-btn:hover { background: var(--brand-dark); }
+
+        /* Hero */
+        .container { padding: 22px 16px 56px; }
+        .hero {
+            background: linear-gradient(120deg, #0f172a 0%, #1e3a8a 55%, #0284c7 100%);
+            color: #fff;
+            border-radius: 20px;
+            padding: 34px 28px;
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 24px;
+            align-items: center;
+            box-shadow: 0 14px 30px rgba(15, 23, 42, 0.14);
+        }
+        .hero .tag {
+            display: inline-block;
+            background: rgba(255,255,255,0.16);
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            margin-bottom: 12px;
+        }
+        .hero h1 { margin: 0 0 10px; font-size: clamp(1.6rem, 3vw, 2.4rem); }
+        .hero p { margin: 0 0 18px; color: #dbeafe; line-height: 1.5; }
+        .hero-cta {
+            display: inline-block;
+            background: #fff;
+            color: #0f172a;
+            font-weight: 700;
+            padding: 11px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+        }
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        .stat {
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.18);
+            border-radius: 14px;
+            padding: 16px;
+        }
+        .stat strong { display: block; font-size: 1.35rem; }
+        .stat small { color: #cbd5e1; }
+
+        /* Category strip */
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 30px 0 14px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .section-head h2 { margin: 0; font-size: 1.25rem; }
+        .cats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+            gap: 12px;
+        }
+        .cat-tile {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 14px 12px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform .15s, border-color .15s;
+        }
+        .cat-tile:hover, .cat-tile.active {
+            border-color: var(--brand);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(37, 99, 235, 0.08);
+        }
+        .cat-swatch {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            margin: 0 auto 8px;
+            display: grid;
+            place-items: center;
+            color: #fff;
+            font-weight: 800;
+        }
+
+        /* Product grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 18px;
+        }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        .badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--accent);
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 9px;
+            border-radius: 999px;
+        }
+        .card-banner {
+            height: 118px;
+            display: grid;
+            place-items: center;
+            color: #fff;
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+        }
+        .amazon-bg { background: linear-gradient(135deg, #f59e0b, #111827); }
+        .apple-bg { background: linear-gradient(135deg, #334155, #0f172a); }
+        .playstation-bg { background: linear-gradient(135deg, #2563eb, #1e1b4b); }
+        .razer-bg { background: linear-gradient(135deg, #16a34a, #052e16); }
+        .card-body { padding: 14px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+        .card-title { margin: 0; font-size: 1.02rem; }
+        .pills { display: flex; flex-wrap: wrap; gap: 6px; }
+        .pill {
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--ink);
+            border-radius: 8px;
+            padding: 5px 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
             cursor: pointer;
         }
-        .pill:hover {
-            border-color: #38bdf8;
+        .pill.selected {
+            background: var(--brand);
+            color: #fff;
+            border-color: var(--brand);
+        }
+        .price-row {
+            margin-top: auto;
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .price { font-size: 1.15rem; font-weight: 800; }
+        .old-price { color: var(--muted); text-decoration: line-through; font-size: 0.85rem; margin-left: 6px; }
+        .add-btn {
+            width: 100%;
+            border: 0;
+            background: #0f172a;
+            color: #fff;
+            padding: 10px;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .add-btn:hover { background: var(--brand); }
+
+        /* Trust strip */
+        .trust {
+            margin-top: 36px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+        }
+        .trust-item {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 16px;
+        }
+        .trust-item strong { display: block; margin-bottom: 4px; }
+        .trust-item small { color: var(--muted); }
+
+        /* Cart drawer */
+        .drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.45);
+            display: none;
+            justify-content: flex-end;
+            z-index: 50;
+        }
+        .drawer-backdrop.open { display: flex; }
+        .drawer {
+            width: min(390px, 100vw);
+            background: var(--surface);
+            height: 100%;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .drawer-items { flex: 1; overflow: auto; display: flex; flex-direction: column; gap: 10px; }
+        .cart-row {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        footer {
+            background: #0b1220;
+            color: #94a3b8;
+            padding: 28px 16px;
+            font-size: 0.9rem;
+        }
+        @media (max-width: 780px) {
+            .hero { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
-    <div class="store-container">
-        <h1>Select Gift Card</h1>
-        <div class="grid">
-            <div class="card" data-category="amazon">
-                <div class="card-image amazon-bg"></div>
-                <h2>Amazon Gift Card</h2>
-                <div class="pills">
-                    <button class="pill">$10</button>
-                    <button class="pill">$25</button>
-                    <button class="pill">$50</button>
-                    <button class="pill">$100</button>
-                </div>
-            </div>
-            <div class="card" data-category="apple">
-                <div class="card-image apple-bg"></div>
-                <h2>Apple Gift Card</h2>
-                <div class="pills">
-                    <button class="pill">$10</button>
-                    <button class="pill">$25</button>
-                    <button class="pill">$50</button>
-                    <button class="pill">$100</button>
-                </div>
-            </div>
-            <div class="card" data-category="playstation">
-                <div class="card-image playstation-bg"></div>
-                <h2>PlayStation Store</h2>
-                <div class="pills">
-                    <button class="pill">$10</button>
-                    <button class="pill">$25</button>
-                    <button class="pill">$50</button>
-                    <button class="pill">$100</button>
-                </div>
-            </div>
-            <div class="card" data-category="razer">
-                <div class="card-image razer-bg"></div>
-                <h2>Razer Gold</h2>
-                <div class="pills">
-                    <button class="pill">$10</button>
-                    <button class="pill">$25</button>
-                    <button class="pill">$50</button>
-                    <button class="pill">$100</button>
-                </div>
-            </div>
+    <div class="topbar">
+        <div class="topbar-inner">
+            <span>Instant digital delivery &bull; 24/7 support</span>
+            <span>Region: Global Store (USD)</span>
         </div>
     </div>
+
+    <header>
+        <div class="header-inner">
+            <a class="logo" href="#">RevoCards <span>Store</span></a>
+            <div class="search">
+                <input id="searchInput" type="search" placeholder="Search Amazon, Apple, PlayStation, Razer Gold...">
+            </div>
+            <button class="cart-btn" id="openCartBtn" type="button">
+                Cart (<span id="cartCount">0</span>)
+            </button>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <div>
+                <span class="tag">Today's Deals &bull; Up to 10% off</span>
+                <h1>All Gift Cards &amp; Gaming Codes in One Place</h1>
+                <p>Pick your region denomination, add to cart, and checkout with instant code delivery.</p>
+                <a class="hero-cta" href="#catalog">Browse Cards</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat"><strong>Instant</strong><small>Code delivery</small></div>
+                <div class="stat"><strong>Verified</strong><small>Official regions</small></div>
+                <div class="stat"><strong>4+ Brands</strong><small>Gaming &amp; retail</small></div>
+                <div class="stat"><strong>Secure</strong><small>Encrypted checkout</small></div>
+            </div>
+        </section>
+
+        <div class="section-head">
+            <h2>Shop by Category</h2>
+        </div>
+        <div class="cats" id="categoryBar">
+            <button class="cat-tile active" data-cat="all" type="button">
+                <div class="cat-swatch" style="background:#2563eb;">ALL</div>All Cards
+            </button>
+            <button class="cat-tile" data-cat="amazon" type="button">
+                <div class="cat-swatch" style="background:#d97706;">AZ</div>Amazon
+            </button>
+            <button class="cat-tile" data-cat="apple" type="button">
+                <div class="cat-swatch" style="background:#334155;">AP</div>Apple
+            </button>
+            <button class="cat-tile" data-cat="playstation" type="button">
+                <div class="cat-swatch" style="background:#1d4ed8;">PS</div>PlayStation
+            </button>
+            <button class="cat-tile" data-cat="razer" type="button">
+                <div class="cat-swatch" style="background:#16a34a;">RZ</div>Razer Gold
+            </button>
+        </div>
+
+        <div class="section-head" id="catalog">
+            <h2>Featured &amp; Best Sellers</h2>
+        </div>
+        <div class="grid" id="productGrid"></div>
+
+        <section class="trust">
+            <div class="trust-item"><strong>Best Prices</strong><small>Competitive promos on top gaming and shopping vouchers.</small></div>
+            <div class="trust-item"><strong>Fast Checkout</strong><small>Select your value pill and add straight to your cart.</small></div>
+            <div class="trust-item"><strong>Clear Regions</strong><small>Know exactly which store or global pool each card uses.</small></div>
+        </section>
+    </main>
+
+    <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true">
+        <aside class="drawer">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+                <h3 style="margin:0;">Your Cart</h3>
+                <button id="closeCartBtn" type="button" style="border:0;background:none;font-size:1.3rem;cursor:pointer;">&times;</button>
+            </div>
+            <div class="drawer-items" id="cartItems"></div>
+            <div style="border-top:1px solid var(--border);padding-top:12px;">
+                <div style="display:flex;justify-content:space-between;font-weight:700;margin-bottom:10px;">
+                    <span>Total</span>
+                    <span id="cartTotal">$0.00</span>
+                </div>
+                <button class="add-btn" id="checkoutBtn" type="button">Proceed to Checkout</button>
+            </div>
+        </aside>
+    </div>
+
+    <footer>
+        <div class="footer-inner" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+            <span>RevoCards Demo Storefront</span>
+            <span>Static prototype hosted on Cloudflare Pages</span>
+        </div>
+    </footer>
+
+    <script>
+        const PRODUCTS = [
+            { id: 'amazon', name: 'Amazon Gift Card', cat: 'amazon', cls: 'amazon-bg', badge: '5% OFF', discount: 0.95, prices: [10, 25, 50, 100] },
+            { id: 'apple', name: 'Apple & iTunes Card', cat: 'apple', cls: 'apple-bg', badge: 'POPULAR', discount: 1, prices: [10, 25, 50, 100] },
+            { id: 'playstation', name: 'PlayStation Store', cat: 'playstation', cls: 'playstation-bg', badge: '7% OFF', discount: 0.93, prices: [10, 25, 50, 100] },
+            { id: 'razer', name: 'Razer Gold Global', cat: 'razer', cls: 'razer-bg', badge: '4% OFF', discount: 0.96, prices: [10, 25, 50, 100] }
+        ];
+
+        const state = { cat: 'all', search: '', selected: { amazon: 25, apple: 25, playstation: 50, razer: 25 }, cart: [] };
+        const grid = document.getElementById('productGrid');
+
+        function renderProducts() {
+            const q = state.search.trim().toLowerCase();
+            const list = PRODUCTS.filter(p =>
+                (state.cat === 'all' || p.cat === state.cat) &&
+                (!q || p.name.toLowerCase().includes(q))
+            );
+            grid.innerHTML = list.map(p => {
+                const base = state.selected[p.id];
+                const finalPrice = (base * p.discount).toFixed(2);
+                const hasDiscount = p.discount < 1;
+                return `
+                    <article class="card">
+                        <span class="badge">${p.badge}</span>
+                        <div class="card-banner ${p.cls}">${p.name.split(' ')[0]}</div>
+                        <div class="card-body">
+                            <h3 class="card-title">${p.name}</h3>
+                            <div class="pills">
+                                ${p.prices.map(amt => `
+                                    <button class="pill ${amt === base ? 'selected' : ''}" type="button" data-id="${p.id}" data-amt="${amt}">$${amt}</button>
+                                `).join('')}
+                            </div>
+                            <div class="price-row">
+                                <div>
+                                    <span class="price">$${finalPrice}</span>
+                                    ${hasDiscount ? `<span class="old-price">$${base.toFixed(2)}</span>` : ''}
+                                </div>
+                                <small style="color:var(--muted);">Digital</small>
+                            </div>
+                            <button class="add-btn" type="button" data-add="${p.id}">Add to Cart</button>
+                        </div>
+                    </article>
+                `;
+            }).join('') || '<p>No gift cards match your filter.</p>';
+        }
+
+        function renderCart() {
+            const itemsEl = document.getElementById('cartItems');
+            const totalEl = document.getElementById('cartTotal');
+            const countEl = document.getElementById('cartCount');
+            countEl.textContent = state.cart.length;
+            if (!state.cart.length) {
+                itemsEl.innerHTML = '<p style="color:var(--muted);">Your cart is empty.</p>';
+                totalEl.textContent = '$0.00';
+                return;
+            }
+            const total = state.cart.reduce((sum, item) => sum + item.price, 0);
+            itemsEl.innerHTML = state.cart.map((item, idx) => `
+                <div class="cart-row">
+                    <div>
+                        <strong>${item.name}</strong><br>
+                        <small style="color:var(--muted);">$${item.amt} face value</small>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;">
+                        <span>$${item.price.toFixed(2)}</span>
+                        <button type="button" data-remove="${idx}" style="border:0;background:#fee2e2;color:#991b1b;border-radius:6px;padding:4px 8px;cursor:pointer;">&times;</button>
+                    </div>
+                </div>
+            `).join('');
+            totalEl.textContent = `$${total.toFixed(2)}`;
+        }
+
+        document.getElementById('categoryBar').addEventListener('click', e => {
+            const btn = e.target.closest('.cat-tile');
+            if (!btn) return;
+            state.cat = btn.dataset.cat;
+            document.querySelectorAll('.cat-tile').forEach(el => el.classList.toggle('active', el === btn));
+            renderProducts();
+        });
+
+        document.getElementById('searchInput').addEventListener('input', e => {
+            state.search = e.target.value;
+            renderProducts();
+        });
+
+        grid.addEventListener('click', e => {
+            const pill = e.target.closest('.pill');
+            if (pill) {
+                state.selected[pill.dataset.id] = Number(pill.dataset.amt);
+                renderProducts();
+                return;
+            }
+            const add = e.target.closest('[data-add]');
+            if (add) {
+                const p = PRODUCTS.find(item => item.id === add.dataset.add);
+                const amt = state.selected[p.id];
+                state.cart.push({ name: p.name, amt, price: Number((amt * p.discount).toFixed(2)) });
+                renderCart();
+                document.getElementById('drawerBackdrop').classList.add('open');
+            }
+        });
+
+        const backdrop = document.getElementById('drawerBackdrop');
+        document.getElementById('openCartBtn').addEventListener('click', () => backdrop.classList.add('open'));
+        document.getElementById('closeCartBtn').addEventListener('click', () => backdrop.classList.remove('open'));
+        backdrop.addEventListener('click', e => { if (e.target === backdrop) backdrop.classList.remove('open'); });
+
+        document.getElementById('cartItems').addEventListener('click', e => {
+            const rm = e.target.closest('[data-remove]');
+            if (!rm) return;
+            state.cart.splice(Number(rm.dataset.remove), 1);
+            renderCart();
+        });
+
+        document.getElementById('checkoutBtn').addEventListener('click', () => {
+            if (!state.cart.length) return;
+            alert('Demo checkout ready — connect your payment flow next.');
+        });
+
+        renderProducts();
+        renderCart();
+    </script>
 </body>
 </html>
