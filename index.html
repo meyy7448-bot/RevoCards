@@ -1,60 +1,113 @@
-&lt;!DOCTYPE html&gt;
-&lt;html lang="en"&gt;
-&lt;head&gt;
-    &lt;meta charset="UTF-8"&gt;
-    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
-    &lt;title&gt;Gift Cards Store&lt;/title&gt;
-    &lt;link rel="stylesheet" href="styles.css"&gt;
-&lt;/head&gt;
-&lt;body&gt;
-    &lt;div class="store-container"&gt;
-        &lt;h1&gt;Select Gift Card&lt;/h1&gt;
-        &lt;div class="grid"&gt;
-            &lt;!-- Amazon --&gt;
-            &lt;div class="card" data-category="amazon"&gt;
-                &lt;div class="card-image amazon-bg"&gt;&lt;/div&gt;
-                &lt;h2&gt;Amazon Gift Card&lt;/h2&gt;
-                &lt;div class="pills"&gt;
-                    &lt;button class="pill"&gt;$10&lt;/button&gt;
-                    &lt;button class="pill"&gt;$25&lt;/button&gt;
-                    &lt;button class="pill"&gt;$50&lt;/button&gt;
-                    &lt;button class="pill"&gt;$100&lt;/button&gt;
-                &lt;/div&gt;
-            &lt;/div&gt;
-            &lt;!-- Apple --&gt;
-            &lt;div class="card" data-category="apple"&gt;
-                &lt;div class="card-image apple-bg"&gt;&lt;/div&gt;
-                &lt;h2&gt;Apple Gift Card&lt;/h2&gt;
-                &lt;div class="pills"&gt;
-                    &lt;button class="pill"&gt;$10&lt;/button&gt;
-                    &lt;button class="pill"&gt;$25&lt;/button&gt;
-                    &lt;button class="pill"&gt;$50&lt;/button&gt;
-                    &lt;button class="pill"&gt;$100&lt;/button&gt;
-                &lt;/div&gt;
-            &lt;/div&gt;
-            &lt;!-- PlayStation --&gt;
-            &lt;div class="card" data-category="playstation"&gt;
-                &lt;div class="card-image playstation-bg"&gt;&lt;/div&gt;
-                &lt;h2&gt;PlayStation Store&lt;/h2&gt;
-                &lt;div class="pills"&gt;
-                    &lt;button class="pill"&gt;$10&lt;/button&gt;
-                    &lt;button class="pill"&gt;$25&lt;/button&gt;
-                    &lt;button class="pill"&gt;$50&lt;/button&gt;
-                    &lt;button class="pill"&gt;$100&lt;/button&gt;
-                &lt;/div&gt;
-            &lt;/div&gt;
-            &lt;!-- Razer Gold --&gt;
-            &lt;div class="card" data-category="razer"&gt;
-                &lt;div class="card-image razer-bg"&gt;&lt;/div&gt;
-                &lt;h2&gt;Razer Gold&lt;/h2&gt;
-                &lt;div class="pills"&gt;
-                    &lt;button class="pill"&gt;$10&lt;/button&gt;
-                    &lt;button class="pill"&gt;$25&lt;/button&gt;
-                    &lt;button class="pill"&gt;$50&lt;/button&gt;
-                    &lt;button class="pill"&gt;$100&lt;/button&gt;
-                &lt;/div&gt;
-            &lt;/div&gt;
-        &lt;/div&gt;
-    &lt;/div&gt;
-&lt;/body&gt;
-&lt;/html&gt;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gift Cards Store</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, sans-serif;
+            background: #0f172a;
+            color: #f8fafc;
+            padding: 32px 16px;
+        }
+        .store-container {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+        h1 {
+            margin: 0 0 24px;
+            font-size: 2rem;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: #1e293b;
+            border-radius: 14px;
+            overflow: hidden;
+            padding: 16px;
+        }
+        .card-image {
+            height: 110px;
+            border-radius: 10px;
+            margin-bottom: 14px;
+        }
+        .amazon-bg { background: linear-gradient(135deg, #f59e0b, #111827); }
+        .apple-bg { background: linear-gradient(135deg, #94a3b8, #0f172a); }
+        .playstation-bg { background: linear-gradient(135deg, #2563eb, #1e1b4b); }
+        .razer-bg { background: linear-gradient(135deg, #22c55e, #052e16); }
+        h2 {
+            margin: 0 0 12px;
+            font-size: 1.1rem;
+        }
+        .pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .pill {
+            border: 1px solid #475569;
+            background: #0f172a;
+            color: #f8fafc;
+            border-radius: 999px;
+            padding: 6px 12px;
+            cursor: pointer;
+        }
+        .pill:hover {
+            border-color: #38bdf8;
+        }
+    </style>
+</head>
+<body>
+    <div class="store-container">
+        <h1>Select Gift Card</h1>
+        <div class="grid">
+            <div class="card" data-category="amazon">
+                <div class="card-image amazon-bg"></div>
+                <h2>Amazon Gift Card</h2>
+                <div class="pills">
+                    <button class="pill">$10</button>
+                    <button class="pill">$25</button>
+                    <button class="pill">$50</button>
+                    <button class="pill">$100</button>
+                </div>
+            </div>
+            <div class="card" data-category="apple">
+                <div class="card-image apple-bg"></div>
+                <h2>Apple Gift Card</h2>
+                <div class="pills">
+                    <button class="pill">$10</button>
+                    <button class="pill">$25</button>
+                    <button class="pill">$50</button>
+                    <button class="pill">$100</button>
+                </div>
+            </div>
+            <div class="card" data-category="playstation">
+                <div class="card-image playstation-bg"></div>
+                <h2>PlayStation Store</h2>
+                <div class="pills">
+                    <button class="pill">$10</button>
+                    <button class="pill">$25</button>
+                    <button class="pill">$50</button>
+                    <button class="pill">$100</button>
+                </div>
+            </div>
+            <div class="card" data-category="razer">
+                <div class="card-image razer-bg"></div>
+                <h2>Razer Gold</h2>
+                <div class="pills">
+                    <button class="pill">$10</button>
+                    <button class="pill">$25</button>
+                    <button class="pill">$50</button>
+                    <button class="pill">$100</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
