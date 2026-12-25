@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — Card Details</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --panel: #121827;
+      --text: #f3f6fc;
+      --muted: #9aa4b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --border: rgba(255, 255, 255, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top left, #1d2742, var(--bg) 60%);
+      color: var(--text);
+    }
+
+    .checkout {
+      width: 100%;
+      max-width: 440px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .scene {
+      perspective: 1000px;
+      margin-bottom: 22px;
+    }
+
+    .card {
+      position: relative;
+      height: 215px;
+      border-radius: 16px;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card.pulse {
+      animation: cardPulse 0.25s ease;
+    }
+
+    @keyframes cardPulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+      100% { transform: scale(1); }
+    }
+
+    .face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 55%, #312e81 100%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      overflow: hidden;
+    }
+
+    .face::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,0.12) 50%, transparent 65%);
+      transform: translateX(-120%);
+      transition: transform 0.55s ease;
+      pointer-events: none;
+    }
+
+    .card.shine .face::after {
+      transform: translateX(120%);
+    }
+
+    .face.back {
+      transform: rotateY(180deg);
+      padding: 0;
+      justify-content: flex-start;
+    }
+
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .chip {
+      width: 44px;
+      height: 32px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #e2c779, #b68d35);
+    }
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-size: 0.9rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .number-display {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1.32rem;
+      letter-spacing: 0.14em;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .digit {
+      display: inline-block;
+      transition: transform 0.18s ease, color 0.18s ease;
+    }
+
+    .digit.pop {
+      transform: translateY(-4px);
+      color: var(--accent);
+    }
+
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .meta small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.65rem;
+      margin-bottom: 2px;
+    }
+
+    .stripe {
+      height: 42px;
+      margin-top: 22px;
+      background: #090d16;
+    }
+
+    .cvv-box {
+      margin: 20px 22px 0;
+      background: #f8fafc;
+      color: #0f172a;
+      border-radius: 8px;
+      padding: 10px 14px;
+      text-align: right;
+      font-family: ui-monospace, monospace;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0c1220;
+      color: var(--text);
+      font-size: 0.98rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 8px;
+      padding: 13px;
+      border: 0;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #06101d;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      cursor: pointer;
+    }
+
+    .status {
+      margin-top: 12px;
+      min-height: 20px;
+      font-size: 0.88rem;
+      color: #34d399;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main class="checkout">
+    <div class="scene">
+      <div class="card" id="card">
+        <div class="face front">
+          <div class="top-row">
+            <div class="chip"></div>
+            <div class="brand" id="brand">CARD</div>
+          </div>
+          <div class="number-display" id="cardNumberPreview">•••• •••• •••• ••••</div>
+          <div class="meta">
+            <div>
+              <small>Cardholder</small>
+              <span id="holderPreview">FULL NAME</span>
+            </div>
+            <div>
+              <small>Expires</small>
+              <span id="expiryPreview">MM/YY</span>
+            </div>
+          </div>
+        </div>
+        <div class="face back">
+          <div class="stripe"></div>
+          <div class="cvv-box" id="cvvPreview">•••</div>
+        </div>
+      </div>
+    </div>
+
+    <form id="payForm" autocomplete="off">
+      <div class="field">
+        <label for="holderName">Buyer's Full Name</label>
+        <input id="holderName" type="text" placeholder="e.g. Youssef El Amrani" required />
+      </div>
+
+      <div class="field">
+        <label for="cardNumber">Card Number</label>
+        <input id="cardNumber" type="text" inputmode="numeric" maxlength="19" placeholder="1234 5678 9012 3456" required />
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="expiry">Expiry (MM/YY)</label>
+          <input id="expiry" type="text" inputmode="numeric" maxlength="5" placeholder="08/29" required />
+        </div>
+        <div class="field">
+          <label for="cvv">Security Code</label>
+          <input id="cvv" type="text" inputmode="numeric" maxlength="4" placeholder="123" required />
+        </div>
+      </div>
+
+      <button type="submit">Continue (Test UI)</button>
+      <div class="status" id="status"></div>
+    </form>
+  </main>
+
+  <script>
+    const card = document.getElementById("card");
+    const brand = document.getElementById("brand");
+    const numberPreview = document.getElementById("cardNumberPreview");
+    const holderPreview = document.getElementById("holderPreview");
+    const expiryPreview = document.getElementById("expiryPreview");
+    const cvvPreview = document.getElementById("cvvPreview");
+    const statusEl = document.getElementById("status");
+
+    const holderInput = document.getElementById("holderName");
+    const numberInput = document.getElementById("cardNumber");
+    const expiryInput = document.getElementById("expiry");
+    const cvvInput = document.getElementById("cvv");
+
+    function detectBrand(digits) {
+      if (digits.startsWith("4")) return "VISA";
+      if (/^5[1-5]/.test(digits) || /^2[2-7]/.test(digits)) return "MASTERCARD";
+      if (/^3[47]/.test(digits)) return "AMEX";
+      return "CARD";
+    }
+
+    function renderNumber(digits, lastChangedIndex = -1) {
+      const padded = digits.padEnd(16, "•").slice(0, 16);
+      let html = "";
+      for (let i = 0; i < 16; i += 4) {
+        html += `<span class="group">`;
+        for (let j = 0; j < 4; j++) {
+          const idx = i + j;
+          const popClass = idx === lastChangedIndex ? " pop" : "";
+          html += `<span class="digit${popClass}">${padded[idx]}</span>`;
+        }
+        html += `</span>`;
+      }
+      numberPreview.innerHTML = html;
+
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          document.querySelectorAll(".digit.pop").forEach((el) => el.classList.remove("pop"));
+        }, 180);
+      });
+    }
+
+    holderInput.addEventListener("input", () => {
+      holderPreview.textContent = holderInput.value.trim() || "FULL NAME";
+    });
+
+    numberInput.addEventListener("input", () => {
+      const digits = numberInput.value.replace(/\D/g, "").slice(0, 16);
+      const formatted = digits.replace(/(.{4})/g, "$1 ").trim();
+      const prevLen = numberInput.value.replace(/\D/g, "").length;
+      numberInput.value = formatted;
+
+      brand.textContent = detectBrand(digits);
+      renderNumber(digits, digits.length > 0 ? digits.length - 1 : -1);
+
+      card.classList.remove("pulse", "shine");
+      void card.offsetWidth;
+      card.classList.add("pulse");
+      if (digits.length === 16 && prevLen < 16) {
+        card.classList.add("shine");
+      }
+    });
+
+    expiryInput.addEventListener("input", () => {
+      const digits = expiryInput.value.replace(/\D/g, "").slice(0, 4);
+      expiryInput.value = digits.length > 2 ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits;
+      expiryPreview.textContent = expiryInput.value || "MM/YY";
+    });
+
+    cvvInput.addEventListener("focus", () => card.classList.add("is-flipped"));
+    cvvInput.addEventListener("blur", () => card.classList.remove("is-flipped"));
+    cvvInput.addEventListener("input", () => {
+      const digits = cvvInput.value.replace(/\D/g, "").slice(0, 4);
+      cvvInput.value = digits;
+      cvvPreview.textContent = digits || "•••";
+    });
+
+    document.getElementById("payForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      statusEl.textContent = "Test UI validated — no real payment processed.";
+    });
+
+    renderNumber("");
+  </script>
+</body>
+</html>
